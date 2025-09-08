@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Algorithms Problems</title>
+</head>
+<body>
+
+<h2>Problem 1: Sum of Distinct Elements</h2>
+<p>Enter two sets of numbers (comma separated):</p>
+Set 1: <input id="set1" value="3,1,7,9"><br>
+Set 2: <input id="set2" value="2,4,1,9,3"><br>
+<button onclick="runProblem1()">Find Sum</button>
+
+<p id="output1"></p>
+
+<hr>
+
+<h2>Problem 2: Dot Product and Orthogonality</h2>
+<p>Enter two vectors of same length (comma separated):</p>
+Vector 1: <input id="v1" value="1,0,0"><br>
+Vector 2: <input id="v2" value="0,1,0"><br>
+<button onclick="runProcedure()">Check (Procedure version)</button>
+<button onclick="runFunction()">Check (Function version)</button>
+
+<p id="output2"></p>
+
+<script>
+// ---------------- Problem 1 ----------------
+function runProblem1() {
+  let set1 = document.getElementById("set1").value.split(",").map(Number);
+  let set2 = document.getElementById("set2").value.split(",").map(Number);
+
+  let sum = 0;
+
+  // Check elements of set1 not in set2
+  for (let i = 0; i < set1.length; i++) {
+    let flag = false;
+    for (let j = 0; j < set2.length; j++) {
+      if (set1[i] === set2[j]) {
+        flag = true;
+        break;
+      }
+    }
+    if (!flag) {
+      sum += set1[i];
+    }
+  }
+
+  // Check elements of set2 not in set1
+  for (let i = 0; i < set2.length; i++) {
+    let flag = false;
+    for (let j = 0; j < set1.length; j++) {
+      if (set2[i] === set1[j]) {
+        flag = true;
+        break;
+      }
+    }
+    if (!flag) {
+      sum += set2[i];
+    }
+  }
+
+  document.getElementById("output1").innerText = 
+    "Sum of distinct elements = " + sum;
+}
+
+// ---------------- Problem 2 ----------------
+
+// Procedure version (ps is passed by reference using an object)
+function dot_product_procedure(v1, v2, m, psObj) {
+  psObj.value = 0;
+  for (let i = 0; i < m; i++) {
+    psObj.value += v1[i] * v2[i];
+  }
+}
+
+function runProcedure() {
+  let v1 = document.getElementById("v1").value.split(",").map(Number);
+  let v2 = document.getElementById("v2").value.split(",").map(Number);
+  let m = v1.length;
+  let psObj = {value: 0};
+
+  dot_product_procedure(v1, v2, m, psObj);
+
+  if (psObj.value === 0) {
+    document.getElementById("output2").innerText = "Vectors are orthogonal (Procedure)";
+  } else {
+    document.getElementById("output2").innerText = "Vectors are NOT orthogonal (Procedure)";
+  }
+}
+
+// Function version (returns the value)
+function dot_product_function(v1, v2, m) {
+  let ps = 0;
+  for (let i = 0; i < m; i++) {
+    ps += v1[i] * v2[i];
+  }
+  return ps;
+}
+
+function runFunction() {
+  let v1 = document.getElementById("v1").value.split(",").map(Number);
+  let v2 = document.getElementById("v2").value.split(",").map(Number);
+  let m = v1.length;
+
+  let ps = dot_product_function(v1, v2, m);
+
+  if (ps === 0) {
+    document.getElementById("output2").innerText = "Vectors are orthogonal (Function)";
+  } else {
+    document.getElementById("output2").innerText = "Vectors are NOT orthogonal (Function)";
+  }
+}
+</script>
+
+</body>
+</html>
